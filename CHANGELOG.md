@@ -2,6 +2,21 @@
 
 All notable changes to bewitch are documented here.
 
+## [0.12.0] - 2026-12-14
+
+### Changed
+
+- **DuckDB 2.0** (`duckdb-go` 2.20001.0). Compaction and snapshots still write files in DuckDB 1.5's storage format, so you can downgrade to 0.11.x after upgrading
+- **Intel GPU monitoring no longer needs `intel_gpu_top`** — utilization now comes from DRM fdinfo (kernel 5.19+, i915 and xe), clock and RC6 from sysfs, and power from the card's energy counter or the RAPL uncore zone. `intel_gpu_top` reads the i915 perf PMU, which Debian's kernel limits to `CAP_SYS_ADMIN`, so the packaged daemon reported no Intel GPU data on stock Debian. `intel-gpu-tools` is no longer suggested
+- Dependency updates: `charmbracelet` bubbles 1.0.1, bubbletea 1.3.11, huh 1.0.1, lipgloss 1.1.1, log 1.0.1, `x/ansi` 0.12.0; `tidwall/gjson` 1.21.3; `golang.org/x/image` 0.49.0, `x/sys` 0.51.0, `x/term` 0.49.0
+
+### Fixed
+
+- **Go 1.26.12** — fixes standard-library vulnerabilities in `net/http` (GO-2026-6859, GO-2026-7049, GO-2026-7051, GO-2026-7052) reachable from the API server and clients
+- **`klauspost/compress` 1.20.2** — fixes a zstd crash on crafted input (GHSA-fpmh-frq8-7rj8), pulled in through DuckDB's Arrow support
+- **SMART reads through the `smart.go` library no longer risk memory corruption** — `anatol/smart.go` now passes ioctl buffers safely, so a Go stack move during a SMART read can no longer leave the kernel writing into stale memory (only the fallback path used when `smartctl` is unavailable or fails)
+- **Archiving no longer skips rows stamped exactly at midnight** — they fell between two days' ranges and were never exported
+
 ## [0.11.0] - 2026-10-29
 
 ### Added
