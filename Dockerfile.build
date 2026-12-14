@@ -4,7 +4,7 @@
 # security updates; bump to a digest pin if reproducibility outweighs that.
 FROM debian:bookworm AS build
 
-ARG GO_VERSION=1.26.11
+ARG GO_VERSION=1.26.12
 ARG TARGETARCH
 
 RUN apt-get update && apt-get install -y \
@@ -29,8 +29,8 @@ RUN set -eux; \
     sum="${GO_SHA256}"; \
     if [ -z "$sum" ]; then \
         case "${GO_VERSION}-${TARGETARCH}" in \
-            1.26.11-amd64) sum=9849f4e04ee35303714e34fbc3ac8ab44ea3e448a95aa182f91e3b9b79c710ec ;; \
-            1.26.11-arm64) sum=6c2f29b458b5add0835f18b776f69c8881a6d88428f1484a6da55755e620757e ;; \
+            1.26.12-amd64) sum=625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f ;; \
+            1.26.12-arm64) sum=f9d17b1a3568a74cf5ff519f43de64dd6b90460fb0fc875324b3df8aba991428 ;; \
             *) echo "ERROR: no pinned SHA256 for go${GO_VERSION} linux/${TARGETARCH}; pass --build-arg GO_SHA256=<hex>" >&2; exit 1 ;; \
         esac; \
     fi; \
